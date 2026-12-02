@@ -1,0 +1,21 @@
+# Course material — not part of the published presentation
+*.pdf
+materials/
+STORYBOARD.md
+
+# Box renders and the helper page that makes them
+innovation_management_prez/renders/
+
+# Build output & dependencies
+node_modules/
+.svelte-kit/
+build/
+.direnv/
+result
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
