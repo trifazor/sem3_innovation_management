@@ -206,15 +206,27 @@ export const BOX = {
   slogan: 'Fresh. Healthy. Convenient.'
 };
 
-// Interactive app mock-up (clickable during the presentation)
+// The app (live at /app/ — scan the QR code). All data is made up.
+export const APP_URL = 'https://trifazor.github.io/sem3_innovation_management/app/';
 export const APP = {
   name: 'Tiffin',
+  user: 'Sarah',
+  // x/y = position on the stylised campus map (0–100)
   meals: [
-    { id: 1, icon: '🥞', name: 'Fluffy pancakes', cook: 'Aisha', rating: 4.9, price: 3.5, tags: ['Veg'], allergens: 'gluten, milk, egg', distance: '400 m' },
-    { id: 2, icon: '🫓', name: 'Aloo paratha + raita', cook: 'Ravi', rating: 4.8, price: 3.0, tags: ['Veg', 'Halal'], allergens: 'gluten, milk', distance: '650 m' },
-    { id: 3, icon: '🥣', name: 'Overnight oats', cook: 'Lena', rating: 4.7, price: 2.8, tags: ['Veg'], allergens: 'oats, nuts', distance: '300 m' },
-    { id: 4, icon: '🍳', name: 'Shakshuka & bread', cook: 'Omar', rating: 4.9, price: 3.8, tags: ['Halal'], allergens: 'gluten, egg', distance: '900 m' }
+    { id: 1, icon: '🥞', name: 'Fluffy pancakes', cook: 'Aisha', since: 2024, rating: 4.9, reviews: 128, price: 3.5, tags: ['Veg'], allergens: 'gluten, milk, egg', kcal: 520, distance: '400 m', x: 30, y: 34, desc: 'Three thick pancakes with berries and maple syrup, packed warm.' },
+    { id: 2, icon: '🫓', name: 'Aloo paratha + raita', cook: 'Ravi', since: 2023, rating: 4.8, reviews: 96, price: 3.0, tags: ['Veg', 'Halal'], allergens: 'gluten, milk', kcal: 610, distance: '650 m', x: 72, y: 26, desc: 'Potato-stuffed flatbread with cooling mint raita, just like home.' },
+    { id: 3, icon: '🥣', name: 'Overnight oats', cook: 'Lena', since: 2025, rating: 4.7, reviews: 54, price: 2.8, tags: ['Veg'], allergens: 'oats, nuts', kcal: 380, distance: '300 m', x: 36, y: 78, desc: 'Oats soaked in oat milk with banana, chia and roasted almonds.' },
+    { id: 4, icon: '🍳', name: 'Shakshuka & bread', cook: 'Omar', since: 2024, rating: 4.9, reviews: 141, price: 3.8, tags: ['Halal'], allergens: 'gluten, egg', kcal: 560, distance: '900 m', x: 80, y: 70, desc: 'Eggs poached in spiced tomato sauce, with fresh bread to dip.' },
+    { id: 5, icon: '🍙', name: 'Onigiri breakfast set', cook: 'Yuki', since: 2025, rating: 4.8, reviews: 37, price: 3.4, tags: ['Halal'], allergens: 'soy, sesame, fish', kcal: 450, distance: '750 m', x: 18, y: 72, desc: 'Two salmon onigiri, tamagoyaki and pickled cucumber.' },
+    { id: 6, icon: '🥙', name: 'Menemen wrap', cook: 'Elif', since: 2023, rating: 4.6, reviews: 88, price: 3.2, tags: ['Veg', 'Halal'], allergens: 'gluten, egg, milk', kcal: 540, distance: '500 m', x: 60, y: 36, desc: 'Turkish scrambled eggs with peppers and feta in a warm lavash.' }
   ],
-  slots: ['07:15', '07:30', '07:45', '08:00'],
-  pickup: 'Campus gate, Hochschule Rhein-Waal'
+  slots: ['07:15', '07:30', '07:45', '08:00', '08:15'],
+  pickup: 'Campus gate, Hochschule Rhein-Waal',
+  campus: { x: 50, y: 52 },
+  past: [
+    { id: 9001, meal: 2, date: 'Mon, 1 Dec', slot: '07:30', rated: 5 },
+    { id: 9002, meal: 1, date: 'Fri, 28 Nov', slot: '07:45', rated: 5 },
+    { id: 9003, meal: 4, date: 'Wed, 26 Nov', slot: '08:00', rated: 4 },
+    { id: 9004, meal: 3, date: 'Mon, 24 Nov', slot: '07:15', rated: 0 }
+  ]
 };

@@ -1,10 +1,12 @@
 <script>
   import Counter from './Counter.svelte';
   import App from './App.svelte';
+  import { asset } from '$app/paths';
+  const QR = asset('/qr-app.svg');
   import {
     TITLE, TEAM, BRIEF, STATS, SURVEY, FINDINGS, PERSONA, JOURNEY_BAD, TRUST, HMW, KEYS,
     CHAIN, CONCEPTS, SCORE_MAX, WHY, SCAMPER, IDEA, SOLVE, FUTURE, REFERENCES, BOX,
-    MISTAKES, TIMELINE, FEEDBACK, INTERVIEW
+    MISTAKES, TIMELINE, FEEDBACK, INTERVIEW, APP_URL
   } from '../content.js';
 
   let { panel } = $props();
@@ -254,8 +256,9 @@
     <div class="appwrap">
       <div class="card apptext pop">
         <div class="pixel tag">THE APP · LIVE DEMO</div>
-        <div class="iname small">Browse → Order → Pick up → Rate</div>
+        <div class="iname small">Browse → Map → Order → Pick up → Rate</div>
         <div class="sd">Verified cooks, ratings, allergens and pickup times, all in one place.</div>
+        <div class="qrrow"><img src={QR} alt="QR code to the app" /><span><b>Scan to try it on your phone</b><small>{APP_URL.replace('https://', '')}</small></span></div>
       </div>
       <App />
     </div>
@@ -280,6 +283,7 @@
         {#each TEAM as m, i}<div class="up" style:animation-delay={d(0.3 + i * 0.15)}><b>{m.name}</b></div>{/each}
       </div>
       <div class="pixel q">Questions?</div>
+      <div class="qrthanks up" style:animation-delay="1.4s"><img src={QR} alt="QR code to the app" /><span>Try the app</span></div>
     </div>
   {:else if p.type === 'refs'}
     <div class="card refs up">
@@ -430,6 +434,11 @@
   .t-app { top: 9vh; }
   .appwrap { align-self: stretch; display: flex; justify-content: center; align-items: center; gap: 3vw; }
   .apptext { padding: 1.2em 1.5em; max-width: 380px; }
+  .qrrow { display: flex; gap: 0.8em; align-items: center; margin-top: 0.9em; }
+  .qrrow img, .qrthanks img { width: 7.5em; height: 7.5em; background: #fff; padding: 6px; border: 3px solid var(--ink); border-radius: 10px; image-rendering: pixelated; }
+  .qrrow span { display: flex; flex-direction: column; gap: 0.3em; }
+  .qrrow small { opacity: 0.7; word-break: break-all; }
+  .qrthanks { display: inline-flex; flex-direction: column; align-items: center; gap: 0.4em; margin-top: 1em; font-weight: 800; }
 
   .future { display: flex; flex-direction: column; align-items: center; gap: 1.2em; }
   .pillars { display: flex; gap: 2vw; }
