@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { textTexture } from './textures.js';
 import { GROUND } from './actor.js';
-import { IDEA_WORDS } from '../content.js';
+import { IDEA_WORDS, PROBLEMS } from '../content.js';
 
 const PLANE = new THREE.PlaneGeometry(1, 1);
 const CONF_COLORS = ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#b197fc', '#f783ac', '#ffa94d'];
@@ -156,10 +156,11 @@ export class Fx {
       this.timers.idea -= dt;
       if (this.timers.idea <= 0) {
         this.timers.idea = 0.22 + Math.random() * 0.2;
-        const w = IDEA_WORDS[Math.floor(Math.random() * IDEA_WORDS.length)];
+        const list = st.ideas === 'problems' ? PROBLEMS : IDEA_WORDS;
+        const w = list[Math.floor(Math.random() * list.length)];
         const landed = this.sprites.filter((s) => s.kind === 'idea').length;
         if (landed < 45) {
-          this.sprite(`💡 ${w}`, { px: 64, color: '#212529', bg: '#fff9db', border: '#212529', weight: 800 },
+          this.sprite(`${st.ideas === 'problems' ? '❗' : '💡'} ${w}`, { px: 64, color: '#212529', bg: st.ideas === 'problems' ? '#ffe3e3' : '#fff9db', border: '#212529', weight: 800 },
             Math.random() * 15 - 7.5, 6, 'idea',
             { size: 0.42, vy: -2.4 - Math.random() * 1.5, land: GROUND + 0.25 + Math.random() * 0.6, rv: (Math.random() - 0.5) * 2 });
         }

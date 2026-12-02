@@ -141,6 +141,8 @@ export class Actor {
       this.pose = this.poseT.slice();
       if (instant) this.cur.o = T.o;
     }
+    // start somewhere else and walk to the target (after `delay`)
+    if (spec.from && !instant) Object.assign(this.cur, { x: spec.from.x ?? T.x, y: spec.from.y ?? T.y });
   }
 
   hide() {

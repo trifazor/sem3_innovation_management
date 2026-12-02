@@ -39,13 +39,13 @@ src/lib/beats.js  the storyboard
 
 | Slides | Section | Presenter |
 |---|---|---|
-| 1–5 | Introduction (brief, sleeping, alarm, Double Diamond) | Endri |
-| 6–9 | Market research / Discover | Ansh |
-| 10–13 | Persona / Define | Iaroslav |
-| 14–15 | HMW question | Arham |
-| 16–22 | Innovation techniques (6-3-5, brainstorm, chain, scores, SCAMPER) | Mysha & Ashal |
-| 23–28 | Our solution (idea, 3D tiffin box, live app, Sarah's new morning, future) | TBD |
-| 29–32 | Wrap-up, Q&A, references | Endri |
+| 1–9 | Introduction: brief, procrastination = research, rushing to a solution (mistakes), step back, shouting problems, morning timeline, NUTRITION | Endri |
+| 10–13 | 1 · Understand: market research, survey, key findings | Ansh |
+| 14–19 | 2 · Define: persona, key challenge, HMW | Iaroslav |
+| 20–24 | 3 · Ideate: brainstorm, 6-3-5 idea chain, SCAMPER | Ashal |
+| 25–26 | 3 · Ideate: 6-3-5 method, concept scores | Mysha |
+| 27–31 | 4 · Prototype: our idea, pain points solved, 3D box, live app | Mysha (change in `SECTIONS`) |
+| 32–36 | 5 · Test: assumption testing, future development, recap, thank you, references | Arham |
 
 Presenters are set in `SECTIONS` in `src/lib/beats.js`.
 

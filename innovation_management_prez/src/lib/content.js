@@ -13,17 +13,46 @@ export const TEAM = [
   { id: 'iaroslav', name: 'Iaroslav Pashkov', short: 'Iaroslav', matr: '37905', role: 'Researcher', color: '#4dabf7' },
   { id: 'ashal', name: 'Ashal Rizwan', short: 'Ashal', matr: '34468', role: 'Interviewer', color: '#f783ac' },
   { id: 'arham', name: 'Arham Rafique', short: 'Arham', matr: '37828', role: 'Data Wizard', color: '#69db7c' },
-  { id: 'endri', name: 'Endri', short: 'Endri', matr: '', role: 'Idea Smith', color: '#ffa94d' },
-  { id: 'ansh', name: 'Ansh', short: 'Ansh', matr: '', role: 'Prototyper', color: '#b197fc' },
-  { id: 'mysha', name: 'Mysha', short: 'Mysha', matr: '', role: 'Storyteller', color: '#ffd43b' }
+  { id: 'endri', name: 'Endri Lohja', short: 'Endri', matr: '29251', role: 'Idea Smith', color: '#ffa94d' },
+  { id: 'ansh', name: 'Ansh Panwar', short: 'Ansh', matr: '38046', role: 'Prototyper', color: '#b197fc' },
+  { id: 'mysha', name: 'Razia Islam Mysha', short: 'Mysha', matr: '34089', role: 'Storyteller', color: '#ffd43b' }
 ];
 export const TEAM_IDS = TEAM.map((t) => t.id);
 
 export const BRIEF = 'Innovate the morning routine.';
 
+// The professor's Double Diamond (5 phases)
+export const PHASES = ['Understand', 'Define', 'Ideate', 'Prototype', 'Test'];
+export const PHASE_EDGES = ['General problem', 'Specific problem', 'Specific solution'];
+
+// Intro: what went wrong first ("Focus problem" slide)
+export const MISTAKES = [
+  { icon: '🎯', t: 'Wrong place to start', d: 'We found a solution without understanding the problem' },
+  { icon: '💎', t: 'Did not respect the double diamond', d: 'We cut out possible problems' },
+  { icon: '💰', t: 'Business focus', d: 'Before stepping back, we focused on the business model' }
+];
+
+// random problems we shouted when we started again
+export const PROBLEMS = [
+  'snoozed 5 times', 'slept at 3 am', 'missed the bus', 'no time to eat', 'no clean clothes', 'phone at 2%',
+  'cold coffee', 'forgot my keys', 'skipped breakfast', 'late for class', 'long commute', 'nothing in the fridge'
+];
+
+// "Where does morning start?"
+export const TIMELINE = {
+  events: [
+    { icon: '🌙', t: 'Sleep time the night before' },
+    { icon: '⏰', t: 'Wake-up time' },
+    { icon: '🍳', t: 'Nutrition', key: true },
+    { icon: '🚌', t: 'Commute' }
+  ],
+  left: 'The morning routine depends on a series of events, not just the routine itself.',
+  right: 'What is the key event we can control and monetize?'
+};
+
 export const STATS = [
   { value: 2, suffix: '%', text: 'of 18–24 year olds say they never eat breakfast, but what they eat is often low in quality', src: 'dpa/YouGov (2023)' },
-  { value: 63, suffix: '%', text: 'of students in Germany work alongside their studies', src: 'DZHW (2023); DAAD (2025)' },
+  { value: 63, suffix: '%', text: 'of students in Germany work alongside their studies', src: 'DZHW (2023)' },
   { value: 17, prefix: '+', suffix: '%', text: 'overall cardiovascular disease risk when skipping breakfast', src: 'Zhang et al. (2025)' },
   { value: 25, suffix: '%', text: 'higher odds of poor academic performance', src: 'Pengpid & Peltzer (2020)' }
 ];
@@ -39,11 +68,12 @@ export const SURVEY = {
 };
 
 export const FINDINGS = [
-  { big: '5/10', text: 'skip breakfast at least 1–2× per week. Main reason: no time.' },
+  { big: '50%', text: 'skip breakfast at least 1–2× per week. Main reason: time constraints.' },
   { big: '3.4/5', text: 'satisfaction with their current breakfast habits', meter: 3.4 },
-  { big: '7/10', text: 'miss home-cooked food' },
-  { big: '6/10', text: 'would buy food from a verified home cook' }
+  { big: '70%', text: 'miss home-cooked food' },
+  { big: '60%', text: 'could potentially buy food from a verified home cook' }
 ];
+export const INTERVIEW = ['Breakfast habits', 'Food priorities', 'Price & logistics potential'];
 
 export const PERSONA = {
   name: 'Sarah Mitch',
@@ -95,8 +125,8 @@ export const CONCEPTS = [
   { name: 'Homemade Breakfast P2P', desc: 'Local cooks, pre-order, pickup', from: 'pre-order breakfast', score: 5, keys: [true, true, true, true], win: true }
 ];
 export const SCORE_MAX = 6;
-// 1 point each (based on "Why this one?" in the PDF)
-export const CRITERIA = ['Fresh', 'Affordable', 'Tastes like home', 'Trusted (verified cooks)', 'Fits a busy 30–60 min morning', 'Easy to start (feasible)'];
+// "Why this one?" (from the deck)
+export const WHY = ['Accommodates a busy schedule', 'Fresh and affordable morning meals', 'Familiar, home-style flavours and variety', 'Fits her 30–60 min morning routine', 'Verified peer cooks & ratings'];
 
 export const SCAMPER = [
   { l: 'S', w: 'Substitute', ideas: ['Restaurants → home cooks', 'Fair student prices'] },
@@ -109,7 +139,7 @@ export const SCAMPER = [
 ];
 
 export const IDEA = {
-  name: 'Homemade Breakfast & Tiffin Platform',
+  name: 'Homemade Breakfast P2P Platform',
   tagline: 'Fresh homemade breakfast from local cooks. Order the night before, pick it up on your way.',
   steps: [
     { icon: '📱', t: 'Browse', d: 'Daily menus and cook profiles' },
@@ -125,6 +155,18 @@ export const SOLVE = [
   { icon: '🔒', pain: 'Worries about food from strangers', fix: 'Ratings, ingredient lists and allergen info.' }
 ];
 
+// "Prototype feedback: assumption testing"
+export const FEEDBACK = {
+  assumption: 'We tested whether our safety, transparency and trust measures address customers’ key concerns and increase their willingness to buy homemade food from strangers.',
+  cols: [
+    { icon: '🧼', t: 'Hygiene', d: 'Sealed, eco-friendly box liked by customers', value: 82, s: 'say hygiene is most important' },
+    { icon: '🔍', t: 'Transparency', d: 'Customers want ingredients, cook name and kitchen photo', value: 74, s: 'want an ingredient label' },
+    { icon: '🤝', t: 'Trust', d: 'Ratings, reviews and verified cooks increase confidence', value: 68, s: 'would order from a verified cook' }
+  ],
+  dev: ['Tamper-proof seal + hygiene checklist added', 'QR code on box: cook profile + ingredients', 'Verified cook badge + customer reviews'],
+  src: 'Based on our questionnaire'
+};
+
 export const FUTURE = {
   pillars: [
     { icon: '🧼', t: 'Hygiene standards' },
@@ -139,11 +181,10 @@ export const FUTURE = {
 export const PROTOTYPE_SCREENS = [];
 
 export const REFERENCES = [
-  "dpa/YouGov (2023) 'Frühstück ist für viele die wichtigste Mahlzeit', dpa report on a YouGov survey, 8 March 2023. Available at: https://www.berliner-zeitung.de/article/325296",
-  'Kroher, M., Beuße, M., Isleib, S., Becker, K., Ehrhardt, M.-C., Gerdes, F., Koopmann, J., Schommer, T., Schwabe, U., Steinkühler, J., Völk, D., Peter, F. and Buchholz, S. (2023) Die Studierendenbefragung in Deutschland: 22. Sozialerhebung. Berlin: Bundesministerium für Bildung und Forschung (BMBF) / DZHW.',
-  'DAAD and DZHW (2025) Wissenschaft weltoffen 2025: Facts and Figures on the International Nature of Studies and Research in Germany. Bielefeld: wbv Media.',
-  "Zhang, H., Zhang, S., Liu, Y., Wang, X. and Hu, J. (2025) 'The association between skipping breakfast and cardiovascular disease: a meta analysis', Frontiers in Cardiovascular Medicine, 12, 1565806. https://doi.org/10.3389/fcvm.2025.1565806",
-  "Pengpid, S. and Peltzer, K. (2020) 'Skipping breakfast and its association with health risk behaviour and mental health among university students in 28 countries', Diabetes, Metabolic Syndrome and Obesity: Targets and Therapy, 13, pp. 2889–2897. https://doi.org/10.2147/DMSO.S241670"
+  'Deutsches Zentrum für Hochschul- und Wissenschaftsforschung (DZHW). (2023, May 24). Ergebnisse der "Studierendenbefragung in Deutschland" vorgestellt [Press release]. https://www.dzhw.eu/services/material/pressemitteilungen/2023_05_24_pm_sid.pdf (Accessed: 23 November 2026).',
+  "Pengpid, S. and Peltzer, K. (2020) 'Skipping breakfast and its association with health risk behaviour and mental health among university students in 28 countries', Diabetes, Metabolic Syndrome and Obesity: Targets and Therapy, 13, pp. 2889–2897. Available at: https://doi.org/10.2147/DMSO.S241670 (Accessed: 24 November 2026).",
+  'YouGov & Deutsche Presse-Agentur (dpa). (2023, March). Umfrage zu Frühstücksgewohnheiten in Deutschland [Representative survey]. Reported in: Wacker, T. W.-H. (2023, March 8). Umfrage: Wie frühstückt Deutschland? hogapage.de. https://www.hogapage.de/nachrichten/food/ernaehrung/umfrage-wie-fruehstueckt-deutschland/ (Accessed 23 November 2026).',
+  "Zhang, H., Zhang, S., Liu, Y., Wang, X. and Hu, J. (2025) 'The association between skipping breakfast and cardiovascular disease: a meta analysis', Frontiers in Cardiovascular Medicine, 12, 1565806. Available at: https://doi.org/10.3389/fcvm.2025.1565806 (Accessed: 24 November 2026)."
 ];
 
 // Prototype: the tiffin box from the sketch

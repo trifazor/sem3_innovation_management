@@ -1,13 +1,14 @@
 <script>
   let { hud, mood } = $props();
-  const NX = [22, 52, 75, 98, 128];
+  const NX = [19, 46, 78, 103, 128];
 </script>
 
 {#if hud}
   <div class="hud up">
     <div class="phase">
       <svg viewBox="0 0 150 50" class="mini">
-        <path d="M5 25 L40 5 L75 25 L40 45 Z M75 25 L110 5 L145 25 L110 45 Z" fill="rgba(255,255,255,.12)" stroke="#ffe8a3" stroke-width="3" />
+        <path d="M4 25 L33 5 L62 25 L33 45 Z" fill="#16a8a0" stroke="#fff" stroke-width="2" />
+        <path d="M65 25 L104 5 L146 25 L104 45 Z" fill="#3c4ba8" stroke="#fff" stroke-width="2" />
         {#if hud.at != null}<circle cx={NX[hud.at]} cy="25" r="6" fill="#ff6b6b" />{/if}
       </svg>
       <span class="pixel name">{hud.level}</span>

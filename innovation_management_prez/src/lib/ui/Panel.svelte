@@ -3,7 +3,8 @@
   import App from './App.svelte';
   import {
     TITLE, TEAM, BRIEF, STATS, SURVEY, FINDINGS, PERSONA, JOURNEY_BAD, TRUST, HMW, KEYS,
-    CHAIN, CONCEPTS, SCORE_MAX, CRITERIA, SCAMPER, IDEA, SOLVE, FUTURE, REFERENCES, BOX
+    CHAIN, CONCEPTS, SCORE_MAX, WHY, SCAMPER, IDEA, SOLVE, FUTURE, REFERENCES, BOX,
+    MISTAKES, TIMELINE, FEEDBACK, INTERVIEW
   } from '../content.js';
 
   let { panel } = $props();
@@ -16,7 +17,7 @@
   })();
 </script>
 
-<div class="wrap t-{p.type}">
+<div class="wrap t-{p.type}" class:bottom={p.pos === 'bottom'}>
   {#if p.type === 'title'}
     <div class="title pop">
       <div class="pixel top">{TITLE.top}</div>
@@ -27,6 +28,57 @@
     <div class="card quest pop">
       <div class="pixel tag">THE BRIEF</div>
       <div class="big">{BRIEF}</div>
+    </div>
+  {:else if p.type === 'caption'}
+    <div class="caption pop" class:big={p.big}>
+      <div class="pixel ctext">{p.text}</div>
+      {#if p.sub}<div class="csub up" style:animation-delay={d(p.subDelay ?? 0.6)}>{p.sub}</div>{/if}
+    </div>
+  {:else if p.type === 'mistakes'}
+    <div class="mistakes">
+      {#each MISTAKES as m, i}
+        <div class="card mcard pop" style:animation-delay={d(p.delays[i])}>
+          <div class="micon">{m.icon}</div>
+          <div><div class="mt">{m.t}</div><div class="sd">{m.d}</div></div>
+        </div>
+      {/each}
+    </div>
+  {:else if p.type === 'timeline'}
+    <div class="timeline">
+      <div class="pixel ttitle pop">Where does morning start?</div>
+      <div class="track">
+        {#each TIMELINE.events as e, i}
+          <div class="card tev pop" class:key={e.key} style:animation-delay={d(0.4 + i * 0.6)}>
+            <div class="ticon">{e.icon}</div>
+            <div class="tt">{e.t}</div>
+          </div>
+          {#if i < TIMELINE.events.length - 1}<div class="tarrow pop" style:animation-delay={d(0.7 + i * 0.6)}>➜</div>{/if}
+        {/each}
+      </div>
+      <div class="tnotes">
+        <div class="card tnote up" style:animation-delay="3.2s">{TIMELINE.left}</div>
+        <div class="card tnote ask up" style:animation-delay="4.6s">{TIMELINE.right}</div>
+      </div>
+    </div>
+  {:else if p.type === 'feedback'}
+    <div class="card feedback pop">
+      <div class="pixel tag">PROTOTYPE FEEDBACK · ASSUMPTION TESTING</div>
+      <div class="sd assume">{FEEDBACK.assumption}</div>
+      <div class="fcols">
+        {#each FEEDBACK.cols as c, i}
+          <div class="fcol up" style:animation-delay={d(0.6 + i * 0.7)}>
+            <div class="fhead">{c.icon} <b>{c.t}</b></div>
+            <div class="fd">{c.d}</div>
+            <div class="num pixel">{#key i}<Counter value={c.value} delay={(0.9 + i * 0.7) * 1000} />{/key}%</div>
+            <div class="fd"><b>{c.s}</b></div>
+          </div>
+        {/each}
+      </div>
+      <div class="dev up" style:animation-delay="3.2s">
+        <span class="pixel dtag">PRODUCT DEVELOPMENT</span>
+        {#each FEEDBACK.dev as x}<span>✔ {x}</span>{/each}
+      </div>
+      <div class="src">{FEEDBACK.src}</div>
     </div>
   {:else if p.type === 'level'}
     <div class="level pop">
@@ -65,6 +117,9 @@
           <div class="stext">{f.text}</div>
         </div>
       {/each}
+    </div>
+    <div class="interview up" style:animation-delay={d(0.3 + 4 * p.step)}>
+      Interview guide highlights: {INTERVIEW.join(' · ')}
     </div>
   {:else if p.type === 'persona'}
     <div class="card persona pop">
@@ -133,7 +188,6 @@
       {/each}
     </div>
   {:else if p.type === 'scores'}
-    <div class="crit pop">Scored 1 point each: {CRITERIA.join(" · ")}</div>
     <div class="grid4">
       {#each CONCEPTS as c, i}
         <div class="card concept pop" class:win={c.win} class:dim={!c.win} style:animation-delay={d(i * 0.25)}>
@@ -146,6 +200,10 @@
           </div>
         </div>
       {/each}
+    </div>
+    <div class="card why up" style:animation-delay="3.4s">
+      <span class="pixel dtag">WHY THIS ONE?</span>
+      {#each WHY as w}<span>✔ {w}</span>{/each}
     </div>
   {:else if p.type === 'scamper'}
     <div class="scamper">
@@ -299,7 +357,40 @@
   .link.final { background: var(--gold); }
   .rn { font-size: 0.55em; color: var(--accent); margin-bottom: 0.4em; }
 
-  .crit { color: #fff; font-weight: 800; font-size: 0.85em; margin-bottom: 0.8em; text-align: center; text-shadow: 2px 2px 0 #000; }
+  .wrap.bottom { top: auto; bottom: 5vh; }
+  .caption { text-align: center; color: #fff; }
+  .ctext { font-size: clamp(16px, 2vw, 32px); text-shadow: 4px 4px 0 #000; line-height: 1.4; }
+  .caption.big .ctext { font-size: clamp(30px, 5vw, 84px); color: var(--gold); }
+  .csub { font-size: 1.4em; font-weight: 800; margin-top: 0.6em; text-shadow: 2px 2px 0 #000; }
+  .t-mistakes { top: auto; bottom: 4vh; }
+  .mistakes { align-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1vw; }
+  .mcard { padding: 0.8em 1em; display: flex; gap: 0.7em; align-items: center; border-color: #c92a2a; }
+  .micon { font-size: 2em; }
+  .mt { font-weight: 900; color: #c92a2a; }
+  .timeline { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 1.2em; }
+  .ttitle { color: var(--gold); font-size: 1.3em; text-shadow: 3px 3px 0 #000; }
+  .track { display: flex; align-items: stretch; gap: 0.6vw; }
+  .tev { padding: 0.8em 1em; text-align: center; width: 11vw; min-width: 120px; }
+  .tev.key { animation: popIn .5s both, keyOn .6s 2.8s both; }
+  @keyframes keyOn { to { background: var(--gold); transform: scale(1.12); } }
+  .ticon { font-size: 2em; }
+  .tt { font-weight: 800; }
+  .tarrow { align-self: center; color: #fff; font-size: 1.8em; }
+  .tnotes { display: flex; gap: 2vw; }
+  .tnote { padding: 0.8em 1.1em; max-width: 380px; font-weight: 700; }
+  .tnote.ask { background: #fff3bf; font-weight: 900; }
+  .t-feedback { top: 9vh; }
+  .feedback { padding: 1em 1.4em; max-width: 1000px; margin-left: 8vw; }
+  .assume { font-size: 0.85em; margin-bottom: 0.6em; }
+  .fcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2vw; }
+  .fcol { border: 3px solid var(--ink); border-radius: 12px; padding: 0.6em 0.8em; background: #f8f9fa; }
+  .fhead { font-size: 1.1em; }
+  .fd { font-size: 0.85em; margin: 0.3em 0; }
+  .fcol .num { margin: 0.2em 0 0; }
+  .dev, .why { display: flex; flex-wrap: wrap; gap: 0.4em 1.2em; align-items: center; margin-top: 0.8em; font-weight: 800; font-size: 0.85em; }
+  .why { padding: 0.6em 1em; align-self: stretch; }
+  .dtag { font-size: 0.65em; color: var(--accent); }
+  .interview { color: #fff; font-weight: 800; margin-top: 0.8em; text-shadow: 2px 2px 0 #000; }
   .concept { padding: 0.9em; position: relative; }
   .concept.win { animation: popIn .5s both, winIn .6s 2.8s both; }
   .concept.dim { animation: popIn .5s both, dimIn .6s 2.8s both; }

@@ -12,7 +12,7 @@ function finish(canvas) {
 /** Text or emoji drawn to a canvas texture. Returns {tex, aspect}. */
 export function textTexture(text, o = {}) {
   const px = o.px ?? 160;
-  const font = `${o.weight ?? 900} ${px}px ${o.font ?? 'Nunito, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif'}`;
+  const font = `${o.italic ? "italic " : ""}${o.weight ?? 900} ${px}px ${o.font ?? 'Nunito, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif'}`;
   const key = JSON.stringify([text, font, o.color, o.bg, o.stroke, o.pad]);
   if (o.cache !== false && cache.has(key)) return cache.get(key);
 
